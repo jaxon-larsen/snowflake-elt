@@ -16,7 +16,8 @@ CREATE TABLE IF NOT EXISTS bronze_github_events (
     ingested_at TIMESTAMP_NTZ DEFAULT CURRENT_TIMESTAMP()
 );
 
--- Append-only CDC stream capturing raw landing deltas
+-- Captures data changes, only tracking inserts
+-- Allows Silver intake to avoid re-scanning
 CREATE STREAM IF NOT EXISTS bronze_events_stream 
 ON TABLE bronze_github_events
 APPEND_ONLY = TRUE;

@@ -20,7 +20,6 @@ CREATE TABLE IF NOT EXISTS silver_github_events (
     CONSTRAINT pk_silver_events PRIMARY KEY (event_id)
 );
 
--- Append-only CDC stream capturing conformed records for Gold
 CREATE STREAM IF NOT EXISTS silver_events_stream 
 ON TABLE silver_github_events
 APPEND_ONLY = TRUE;

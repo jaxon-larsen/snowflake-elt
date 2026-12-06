@@ -3,9 +3,7 @@ USE WAREHOUSE GITHUB_WH;
 USE DATABASE GITHUB_ARCHIVE_DB;
 USE SCHEMA BRONZE;
 
--- =====================================================================
--- Ingest Temporal Batch into Bronze Landing Table
--- =====================================================================
+-- Grab from GITHUB_EVENTS between 2025 and 2026, limit 25000
 INSERT INTO bronze_github_events (
     event_id,
     event_type,

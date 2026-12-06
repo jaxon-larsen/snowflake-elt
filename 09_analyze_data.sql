@@ -1,0 +1,11 @@
+-- 1. Monthly pushes. Sum push_count by month_start, including rows with missing IDs.
+-- 2. Monthly pushing accounts. Count distinct actor_id values by month_start.
+-- 3. Monthly repositories receiving pushes. Count distinct repo_id values by month_start.
+-- 4. Monthly pushes per active account. Divide pushes from known accounts by their distinct count.
+-- 5. Top pushing accounts in a selected month. Sum pushes by known actor_id and take the top 10.
+-- 6. Top repositories by pushes in a selected month. Sum pushes by known repo_id and take the top 10.
+-- 7. Repositories with the most pushing accounts. Count distinct actor_id values per known repo.
+-- 8. Accounts pushing to the most repos. Count distinct repo_id values per known account.
+-- 9. Biggest repository changes. Compare two consecutive complete months by repo_id.
+--    Use zero for a repo inactive in either month and show both counts and the signed difference.
+-- 10. Share of pushes in the top 10 repositories. Divide their pushes by all pushes that month.
