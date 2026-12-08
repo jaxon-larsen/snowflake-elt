@@ -16,8 +16,7 @@ CREATE TABLE IF NOT EXISTS bronze_github_events (
     ingested_at TIMESTAMP_NTZ DEFAULT CURRENT_TIMESTAMP()
 );
 
--- Captures data changes, only tracking inserts
--- Allows Silver intake to avoid re-scanning
-CREATE STREAM IF NOT EXISTS bronze_events_stream 
+-- Track new Bronze rows so Silver can read just the latest additions.
+CREATE STREAM IF NOT EXISTS bronze_events_stream
 ON TABLE bronze_github_events
 APPEND_ONLY = TRUE;
